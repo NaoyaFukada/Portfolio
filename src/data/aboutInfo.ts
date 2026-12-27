@@ -1,38 +1,38 @@
 interface AboutField {
   key: string;
   value: string;
-  icon: string;
+  icon: string; // Font Awesome <i class={`fas ${icon}`}></i>
 }
 
 export const aboutInfo: AboutField[] = [
   {
     key: "Education",
     value: "Bachelor of IT (Software Development)",
-    icon: "🎓",
+    icon: "fa-graduation-cap",
   },
   {
     key: "Interests",
     value: "eCommerce, data, AI tools",
-    icon: "💡",
+    icon: "fa-lightbulb",
   },
   {
     key: "Languages",
     value: "Python, TypeScript, PHP, Liquid",
-    icon: "💻",
+    icon: "fa-code",
   },
   {
     key: "Frameworks",
     value: "Shopify (Liquid), React, Next.js, Node.js, Laravel",
-    icon: "⚙️",
+    icon: "fa-layer-group",
   },
   {
     key: "Spoken",
     value: "Japanese (native), English",
-    icon: "💬",
+    icon: "fa-comments",
   },
   {
     key: "Location",
     value: "Sydney, Australia",
-    icon: "📍",
+    icon: "fa-location-dot",
   },
 ];

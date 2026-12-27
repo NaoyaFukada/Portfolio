@@ -30,7 +30,9 @@ const ogImage = Astro.site ? new URL(profileImage.src, Astro.site).href : undefi
 	</head>
 	<body>
 		<Navbar />
-		<slot />
+		<main>
+			<slot />
+		</main>
 	</body>
 </html>
 

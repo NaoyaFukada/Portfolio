@@ -20,21 +20,21 @@ const { mainText, highlightText, highlightClass, underlineClass, subtitle } = As
 </div>
 
 <style>
-    @reference "tailwindcss";
+    @reference "../../styles/tokens.css";
 
     .header {
-        @apply text-center mb-12;
+        @apply text-center mb-8 md:mb-12;
     }
 
     .title {
-        @apply text-5xl md:text-6xl font-bold text-white mb-4;
+        @apply text-title-1 lg:text-large-title font-bold text-ink mb-3;
     }
 
     .underline {
-        @apply w-24 h-1 mx-auto rounded-full;
+        @apply w-16 h-1 mx-auto rounded-full;
     }
 
     .subtitle {
-        @apply text-lg text-slate-300 max-w-2xl mx-auto mt-4;
+        @apply text-body text-ink-body max-w-2xl mx-auto mt-4;
     }
 </style>

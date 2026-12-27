@@ -1,0 +1,49 @@
+/* Design tokens: the only place a size, colour or radius is defined.
+   Base: Apple Human Interface Guidelines (type sizes, 44px targets, hierarchy, contrast).
+   Spacing: one 4px scale, using only 4 8 12 16 24 32 48 64 96 (Tailwind 1 2 3 4 6 8 12 16 24).
+   Rules and sources: NaoyaBrain/Projects/Portfolio/ui/design-system.md */
+@import "tailwindcss";
+
+@theme static {
+  /* Type: Apple's iOS "Large" sizes, with looser leading for reading on the web. */
+  --text-tag: 0.75rem;
+  --text-tag--line-height: 1rem;
+  --text-code: 0.875rem;
+  --text-code--line-height: 1.5rem;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.125rem;
+  --text-callout: 1rem;
+  --text-callout--line-height: 1.5rem;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.75rem;
+  --text-title-3: 1.25rem;
+  --text-title-3--line-height: 1.75rem;
+  --text-title-2: 1.375rem;
+  --text-title-2--line-height: 1.75rem;
+  --text-title-1: 1.75rem;
+  --text-title-1--line-height: 2.125rem;
+  --text-large-title: 2.125rem;
+  --text-large-title--line-height: 2.5625rem;
+
+  /* The page title, always larger than a section heading: phone, md, lg. */
+  --text-display-sm: 1.875rem;
+  --text-display-sm--line-height: 1.25;
+  --text-display-md: 2.25rem;
+  --text-display-md--line-height: 1.25;
+  --text-display-lg: 3rem;
+  --text-display-lg--line-height: 1.25;
+
+  /* Surfaces and text */
+  --color-surface: #0f172a;
+  --color-surface-raised: #1e293b;
+  --color-outline: #334155;
+  --color-outline-strong: #64748b;
+  --color-ink: #ffffff;
+  --color-ink-body: #cbd5e1;
+  --color-ink-muted: #94a3b8;
+  --color-focus: #67e8f9;
+
+  /* Radii: cards, controls inside cards. Pills use rounded-full. */
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+}

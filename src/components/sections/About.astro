@@ -6,7 +6,7 @@ import {aboutInfo} from '../../data/aboutInfo';
 import {favoriteBooks} from '../../data/books';
 ---
 
-<section id="about" class="about">
+<section id="about" class="section about">
   <SectionHeader 
     mainText="About" 
     highlightText="Me" 
@@ -16,13 +16,13 @@ import {favoriteBooks} from '../../data/books';
 
   <div class="contents">
     <!-- Left Column -->
-    <div class="group justify-self-center w-full max-w-lg">
+    <div class="w-full max-w-lg">
       <div class="img">
         <Image src={profileImage} alt="Naoya Fukada" loading="lazy" format="webp" class="w-full h-full object-cover z-100"></Image>
       </div>
     </div>
 
-    <div class="justify-self-center space-y-6 max-w-lg">
+    <div class="space-y-8 max-w-xl">
       <div class="space-y-4">
           <h3 class="contents-title">
               My Journey into Software
@@ -43,7 +43,7 @@ import {favoriteBooks} from '../../data/books';
       <div class="quickFacts">
         {aboutInfo.map((field) => (
            <div class="fact-item">
-              <span class="text-xl">{field.icon}</span>
+              <i class={`fas ${field.icon} fact-icon`} aria-hidden="true"></i>
               <div>
                 <span class="fact-title">{field.key}:</span>
                 <span class="ml-2">{field.value}</span>
@@ -51,7 +51,7 @@ import {favoriteBooks} from '../../data/books';
             </div>
         ))}
         <div class="fact-item">
-          <span class="text-xl">📚</span>
+          <i class="fas fa-book-open fact-icon" aria-hidden="true"></i>
           <div>
             <span class="fact-title">Reading:</span>
             <span class="ml-2">{favoriteBooks.map((book) => book.title).join(" · ")}</span>
@@ -63,27 +63,24 @@ import {favoriteBooks} from '../../data/books';
 </section>
 
 <style>
-  @reference "tailwindcss";
+  @reference "../../styles/tokens.css";
 
-  .about {
-    @apply max-w-7xl mx-auto px-6 my-20 md:my-40 scroll-mt-20 z-1;
-  }
 
   /* Contents */
   .contents {
-    @apply grid md:grid-cols-2 gap-10 md:gap-12 items-start mt-16;
+      @apply grid md:grid-cols-2 gap-8 lg:gap-12 items-start;
   }
 
   .img {
-    @apply rounded-2xl overflow-hidden shadow-2xl transition-transform duration-500 group-hover:scale-[1.02] max-w-lg;
+      @apply rounded-card overflow-hidden shadow-2xl;
   }
 
   .contents-title {
-    @apply text-3xl font-bold text-white mb-6;
+      @apply text-title-2 font-bold text-ink;
   }
 
   .contents-text {
-    @apply text-lg text-slate-300 leading-relaxed;
+      @apply text-body text-ink-body;
   }
 
   .quickFacts {
@@ -91,10 +88,14 @@ import {favoriteBooks} from '../../data/books';
   }
 
   .fact-item {
-    @apply flex items-start gap-3 text-slate-300;
+      @apply flex items-start gap-3 text-callout text-ink-body;
+  }
+
+  .fact-icon {
+    @apply w-6 shrink-0 text-center leading-6 text-rose-400;
   }
 
   .fact-title {
-    @apply font-semibold text-white;
+      @apply font-semibold text-ink;
   }
 </style>

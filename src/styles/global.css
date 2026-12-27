@@ -1,3 +1,37 @@
-@import "tailwindcss";
+@import "./tokens.css";
 
 @import "@fortawesome/fontawesome-free/css/all.min.css";
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Every band: same container, side margin and vertical rhythm. */
+  .section {
+    @apply max-w-7xl mx-auto px-6 my-16 md:my-24 scroll-mt-16 md:scroll-mt-24;
+  }
+
+  .surface-card {
+    @apply rounded-card border border-outline;
+    background: linear-gradient(145deg, var(--color-surface-raised) 0%, var(--color-surface) 100%);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2);
+  }
+
+  /* A technology or skill, the same on project and work cards. */
+  .chip {
+    @apply text-caption text-cyan-300 font-mono px-2 py-1 rounded-control border border-cyan-500/20 bg-cyan-500/10;
+  }
+}

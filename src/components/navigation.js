@@ -30,10 +30,10 @@ export function initNavigation() {
     const bars = menuToggle?.children;
     if (!bars) return;
 
-    bars[0].classList.add("rotate-45", "translate-y-1.5");
+    bars[0].classList.add("rotate-45", "translate-y-2");
     bars[1].classList.add("opacity-0");
-    bars[2].classList.add("-rotate-45", "-translate-y-1.5");
-    mobileMenu?.classList.remove("-translate-y-full");
+    bars[2].classList.add("-rotate-45", "-translate-y-2");
+    mobileMenu?.classList.remove("-translate-y-full", "invisible");
   }
 
   function closeMenu() {
@@ -44,10 +44,10 @@ export function initNavigation() {
     const bars = menuToggle?.children;
     if (!bars) return;
 
-    bars[0].classList.remove("rotate-45", "translate-y-1.5");
+    bars[0].classList.remove("rotate-45", "translate-y-2");
     bars[1].classList.remove("opacity-0");
-    bars[2].classList.remove("-rotate-45", "-translate-y-1.5");
-    mobileMenu?.classList.add("-translate-y-full");
+    bars[2].classList.remove("-rotate-45", "-translate-y-2");
+    mobileMenu?.classList.add("-translate-y-full", "invisible");
   }
 
   menuToggle?.addEventListener("click", () => {

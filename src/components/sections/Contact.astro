@@ -10,7 +10,7 @@ const splitValue = (value: string) => {
 };
 ---
 
-<section id="contact" class="contact">
+<section id="contact" class="section contact">
     <SectionHeader
         mainText="Get In"
         highlightText="Touch"
@@ -20,46 +20,39 @@ const splitValue = (value: string) => {
     />
 
     <div class="contact-grid">
-        {contactItems.map((item) => (
-            <div class="card group">
-                <div class="flex items-start gap-4">
-                    <div class={`icon-wrapper ${item.color}`}>
-                        <i class={item.icon}></i>
-                    </div>
-                    <div class="flex flex-col gap-1 flex-1">
-                        <span class="text-sm text-slate-400 font-medium">
-                            {item.label}
-                        </span>
-                        {item.href ? (
-                            <a 
-                                href={item.href} 
-                                class={`contact-value ${item.color}`}
-                                target={item.href.startsWith('http') || item.href.startsWith('/') ? '_blank' : undefined}
-                                rel={item.href.startsWith('http') || item.href.startsWith('/') ? 'noopener noreferrer' : undefined}
-                            >
-                                {splitValue(item.value)[0]}{splitValue(item.value)[1] && <><wbr /><span class="whitespace-nowrap">{splitValue(item.value)[1]}</span></>}
-                            </a>
-                        ) : (
-                            <span class="contact-value">{item.value}</span>
-                        )}
-                    </div>
-                </div>
-            </div>
-        ))}
+        {contactItems.map((item) => {
+            const Card = item.href ? 'a' : 'div';
+            const newTab = item.href?.startsWith('http') || item.href?.startsWith('/');
+            const [head, tail] = splitValue(item.value);
+            return (
+                <Card
+                    class="card surface-card"
+                    href={item.href}
+                    target={newTab ? '_blank' : undefined}
+                    rel={newTab ? 'noopener noreferrer' : undefined}
+                >
+                    <span class={`icon-wrapper ${item.color}`}>
+                        <i class={item.icon} aria-hidden="true"></i>
+                    </span>
+                    <span class="flex flex-col flex-1 min-w-0">
+                        <span class="contact-label">{item.label}</span>
+                        <span class="contact-value">{head}{tail && <><wbr /><span class="whitespace-nowrap">{tail}</span></>}</span>
+                    </span>
+                    {item.href && <i class="fa-solid fa-arrow-right card-arrow" aria-hidden="true"></i>}
+                </Card>
+            );
+        })}
     </div>
 
 </section>
 
 <style>
-    @reference "tailwindcss";
+    @reference "../../styles/tokens.css";
 
-    .contact {
-        @apply max-w-7xl mx-auto px-6 my-20 md:my-40 scroll-mt-20 z-1;
-    }
 
     /* Flex, not grid: a short last row is centred instead of leaving an empty slot. */
     .contact-grid {
-        @apply flex flex-wrap justify-center gap-6 mt-16;
+        @apply flex flex-wrap justify-center gap-6;
     }
 
     .contact-grid > .card {
@@ -67,33 +60,36 @@ const splitValue = (value: string) => {
     }
 
     .card {
-        @apply rounded-xl p-6 transition-all duration-300;
-        background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-        border: 1px solid #334155;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        @apply flex items-center gap-3 p-4 md:p-6 transition-colors duration-300;
     }
 
-    .card:hover {
-        @apply -translate-y-2;
-        border-color: #475569;
-        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
-    }
 
     .icon-wrapper {
-        @apply text-3xl p-3 rounded-lg transition-all duration-300;
-        background: rgba(255, 255, 255, 0.05);
+        @apply flex items-center justify-center w-12 h-12 shrink-0 text-title-2 rounded-control bg-white/5;
     }
 
-    .card:hover .icon-wrapper {
-        @apply scale-110;
-        background: rgba(255, 255, 255, 0.1);
-    }
 
     .contact-value {
-        @apply text-slate-200 font-medium wrap-anywhere transition-colors duration-300;
+        @apply text-callout text-ink font-medium wrap-anywhere;
     }
 
-    a.contact-value:hover {
-        @apply underline;
+
+    .contact-label {
+        @apply text-caption text-ink-muted font-medium;
+    }
+
+    /* Only linked cards carry the arrow, so Location reads as plain information. */
+    .card-arrow {
+        @apply text-ink-muted transition-colors duration-300;
+    }
+
+    @media (hover: hover) {
+        a.card:hover {
+            border-color: var(--color-outline-strong);
+        }
+
+        a.card:hover .card-arrow {
+            color: var(--color-ink);
+        }
     }
 </style>

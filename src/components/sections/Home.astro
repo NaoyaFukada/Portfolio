@@ -5,7 +5,7 @@ import {hero} from "../../data/hero";
 
 <section id="home" class="home">
 
-  <div class="hero-content py-3">
+  <div class="hero-content">
     <h1 class="hero-title">
       <span class="block text-white">Hello</span>
       <span class="text-white">I am</span>
@@ -13,7 +13,7 @@ import {hero} from "../../data/hero";
       <br>
       <span class="role-highlight">{hero.role}.</span>
     </h1>
-    <p class="hero-text pt-5 pb-3">{hero.intro}</p>
+    <p class="hero-text">{hero.intro}</p>
     <dl class="hero-stats">
       {hero.stats.map((stat) => (
         <div class="stat">
@@ -22,7 +22,7 @@ import {hero} from "../../data/hero";
         </div>
       ))}
     </dl>
-    <div class="hero-actions py-3">
+    <div class="hero-actions">
       <a href={hero.cta.href} class="cta" target="_blank" rel="noopener noreferrer">
         <i class="fa-solid fa-file" aria-hidden="true"></i>
         <span>{hero.cta.label}</span>
@@ -171,15 +171,15 @@ import {hero} from "../../data/hero";
 </script>
 
 <style>
-  @reference "tailwindcss";
+  @reference "../../styles/tokens.css";
 
   .home {
-    @apply max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-center px-6 my-20 md:mt-44 md:mb-40 scroll-mt-20 md:scroll-mt-44 z-1;
+    @apply max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-8 lg:gap-12 items-center px-6 mt-24 mb-16 md:mt-32 md:mb-24 scroll-mt-24 md:scroll-mt-32;
   }
 
   /* Hero Section */
   .hero-title {
-    @apply text-3xl md:text-4xl lg:text-5xl font-bold leading-tight;
+    @apply text-display-sm md:text-display-md lg:text-display-lg font-bold;
   }
 
   .name-highlight {
@@ -191,11 +191,11 @@ import {hero} from "../../data/hero";
   }
 
   .hero-text {
-    @apply text-lg md:text-xl text-slate-300 leading-relaxed;
+      @apply text-body md:text-title-3 md:leading-8 text-ink-body mt-6 md:mt-8;
   }
 
   .hero-stats {
-    @apply grid grid-cols-3 gap-4 py-4;
+      @apply grid grid-cols-3 gap-4 mt-8;
   }
 
   .stat {
@@ -203,36 +203,30 @@ import {hero} from "../../data/hero";
   }
 
   .stat-value {
-    @apply text-2xl lg:text-3xl font-bold leading-none bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent;
+      @apply text-title-2 lg:text-title-1 font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent;
   }
 
   .stat-label {
-    @apply text-sm text-slate-300 leading-snug;
+      @apply text-caption md:text-callout text-ink-body;
   }
 
   .hero-actions {
-    @apply flex flex-wrap items-center gap-4 justify-start;
+      @apply flex flex-wrap items-center gap-4 mt-8;
   }
 
   .cta {
-    @apply inline-flex items-center gap-2 h-11 px-5 rounded-full font-semibold text-slate-950
+    @apply inline-flex items-center gap-2 h-11 px-6 rounded-full font-semibold text-slate-950
           bg-gradient-to-r from-emerald-400 to-cyan-400 transition-shadow duration-300
-          hover:shadow-lg hover:shadow-cyan-400/30
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2
-          focus-visible:ring-offset-sky-950;
+          hover:shadow-lg hover:shadow-cyan-400/30;
   }
 
   .work-link {
-    @apply inline-flex items-center gap-1.5 h-11 px-1 font-semibold text-cyan-300 underline-offset-4
-          hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300
-          focus-visible:ring-offset-2 focus-visible:ring-offset-sky-950 rounded;
+    @apply inline-flex items-center gap-2 h-11 px-1 font-semibold text-cyan-300 underline-offset-4
+          hover:underline rounded-control;
   }
 
   .social-icon {
-    @apply w-11 h-11 p-2 rounded-full border-2 transition-all duration-300
-          hover:scale-110 hover:shadow-lg
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 
-          focus-visible:ring-offset-sky-950;
+    @apply w-11 h-11 p-2 rounded-full border-2 transition-all duration-300;
   }
 
   .social-icon i {
@@ -241,21 +235,19 @@ import {hero} from "../../data/hero";
 
   .social-icon.github {
     @apply border-emerald-400/30 text-emerald-400 
-          hover:bg-emerald-400/20 hover:border-emerald-400 hover:shadow-emerald-400/25
-          focus-visible:ring-emerald-400/60;
+          hover:bg-emerald-400/20 hover:border-emerald-400;
   }
 
   .social-icon.linkedin {
     @apply border-blue-400/30 text-blue-400 
-          hover:bg-blue-400/20 hover:border-blue-400 hover:shadow-blue-400/25
-          focus-visible:ring-blue-400/60;
+          hover:bg-blue-400/20 hover:border-blue-400;
   }
 
   /* Terminal Section */
   .terminal-window {
-    @apply rounded-xl shadow-2xl overflow-hidden;
+    @apply rounded-card shadow-2xl overflow-hidden;
     background: radial-gradient(ellipse at top, #0f172a 0%, #020617 100%);
-    border: 1px solid #334155;
+    border: 1px solid var(--color-outline);
     box-shadow: 
       0 0 30px rgba(14, 165, 233, 0.1),
       0 0 60px rgba(14, 165, 233, 0.05),
@@ -285,8 +277,8 @@ import {hero} from "../../data/hero";
   /* Terminal Header */
   .terminal-header {
     @apply flex items-center justify-between px-4 py-3 z-1;
-    background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-    border-bottom: 1px solid #334155;
+    background: linear-gradient(145deg, var(--color-surface-raised) 0%, var(--color-surface) 100%);
+    border-bottom: 1px solid var(--color-outline);
     position: relative;
   }
 
@@ -301,7 +293,7 @@ import {hero} from "../../data/hero";
   }
 
   .terminal-file-info {
-    @apply flex items-center gap-2 text-sm;
+    @apply flex items-center gap-2 text-code;
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
@@ -309,8 +301,7 @@ import {hero} from "../../data/hero";
 
   .file-icon {
     @apply text-slate-400;
-    font-size: 14px;
-  }
+      }
 
   .terminal-spacer {
     flex: 0 0 auto;
@@ -319,7 +310,7 @@ import {hero} from "../../data/hero";
 
   /* Terminal Content */
   .terminal-content {
-    @apply p-6 text-sm leading-relaxed relative z-1;
+    @apply p-6 text-code relative z-1;
   }
 
   .command-line {

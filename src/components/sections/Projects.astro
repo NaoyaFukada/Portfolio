@@ -16,7 +16,7 @@ const showFilter = projects.length >= 6 && new Set(projects.map((p) => p.categor
 const columns = projects.length >= 3 ? "cols-3" : "cols-2";
 ---
 
-<section id="projects" class="projects">
+<section id="projects" class="section projects">
     <SectionHeader 
         mainText="My" 
         highlightText="Projects" 
@@ -40,7 +40,7 @@ const columns = projects.length >= 3 ? "cols-3" : "cols-2";
             <!-- A card with no links has nothing focusable on its back, so the card itself takes Tab focus to flip. -->
             <div class="project-item" data-category={project.category} tabindex={project.github || project.demo ? undefined : 0} role={project.github || project.demo ? undefined : "group"} aria-label={project.github || project.demo ? undefined : `${project.title}: project details`}>
                 <div class="project-inner">
-                    <div class="project-front">
+                    <div class="project-front surface-card">
                         <div class="front-header">
                             <div class="folder-icon">
                                 <i class="fa-regular fa-folder-open"></i>
@@ -60,14 +60,10 @@ const columns = projects.length >= 3 ? "cols-3" : "cols-2";
                         <p class="project-description">{project.description}</p>
 
                         <div class="tech-list">
-                            {project.technologies.map((tech, i) => (
-                                <span class="tech-item">
-                                    {tech}{i !== project.technologies.length - 1 && ', '}
-                                </span>
-                            ))}
+                            {project.technologies.map((tech) => <span class="chip">{tech}</span>)}
                         </div>
                     </div>
-                    <div class="project-back">
+                    <div class="project-back surface-card">
                         <div class="w-full">
                             <h3 class="back-title">{project.title}</h3>
                             <div class="back-divider"></div>
@@ -118,11 +114,8 @@ const columns = projects.length >= 3 ? "cols-3" : "cols-2";
 </script>
 
 <style>
-    @reference "tailwindcss";
+    @reference "../../styles/tokens.css";
 
-    .projects {
-        @apply max-w-7xl mx-auto px-6 my-20 md:my-40 scroll-mt-20 z-1
-    }
 
     /* Projects Container */
     .projects-container {
@@ -174,13 +167,10 @@ const columns = projects.length >= 3 ? "cols-3" : "cols-2";
 
 
     .project-front, .project-back {
-        @apply w-full h-full rounded-xl p-6;
+        @apply w-full h-full p-6;
         grid-area: 1 / 1;
         backface-visibility: hidden;
         -webkit-backface-visibility: hidden;
-        background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-        border: 1px solid #334155;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
     }
 
     .project-front {
@@ -193,23 +183,23 @@ const columns = projects.length >= 3 ? "cols-3" : "cols-2";
     }
 
     .folder-icon {
-        @apply text-4xl text-emerald-400;
+        @apply text-title-1 text-emerald-400;
     }
 
 
 
     .proof-tag {
-        @apply self-start mb-3 px-2.5 py-0.5 rounded-full text-xs font-medium text-emerald-300
+        @apply self-start mb-3 px-2 py-1 rounded-full text-tag font-medium text-emerald-300
             bg-emerald-400/10 border border-emerald-400/30;
     }
 
     .links-label {
-        @apply flex flex-wrap items-center justify-end gap-x-2 text-xs text-slate-400;
+        @apply flex flex-wrap items-center justify-end gap-2 text-caption text-ink-muted;
     }
 
     /* Outlined and white, so it reads as a control and not as another green tag. */
     .flip-cue {
-        @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-400/60
+        @apply inline-flex items-center gap-2 px-3 py-1 rounded-full border border-slate-400/60
             text-slate-100 font-medium;
     }
 
@@ -223,41 +213,36 @@ const columns = projects.length >= 3 ? "cols-3" : "cols-2";
     }
 
     .project-item:focus-visible {
-        @apply outline-2 outline-offset-4 outline-emerald-400 rounded-xl;
+        @apply outline-2 outline-offset-4 outline-focus rounded-card;
     }
 
     .project-outcome {
-        @apply text-emerald-300 text-sm font-medium mb-2;
+        @apply text-emerald-300 text-callout font-medium mb-2;
     }
 
     .project-title {
-        @apply text-xl font-bold text-white mb-3;
+        @apply text-title-3 font-bold text-ink mb-3;
     }
 
     .project-description {
-        @apply text-slate-300 text-sm leading-relaxed mb-auto;
+        @apply text-ink-body text-callout mb-auto;
     }
 
-    /* Room for two lines of tech from md up (padding + border + 2 × 1rem lines + the row gap),
+    /* Room for two lines of tech from md up (padding + border + 2 × 1.875rem chips + the row gap),
        so the dividers in a row line up whether a card's list wraps or not. */
     .tech-list {
-        @apply flex flex-wrap content-start gap-2 mt-6 pt-6 border-t border-slate-700
-              md:min-h-[calc(1.5rem+1px+2rem+0.5rem)];
-    }
-
-    .tech-item {
-        @apply text-xs text-cyan-300 font-mono;
+        @apply flex flex-wrap content-start gap-2 mt-6 pt-6 border-t border-outline
+              md:min-h-[calc(1.5rem+1px+3.75rem+0.5rem)];
     }
 
     /* Project Back */
     .project-back {
         transform: rotateY(180deg);
         @apply flex items-center justify-center;
-        background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
     }
 
     .back-title {
-        @apply text-2xl font-bold text-center mb-4;
+        @apply text-title-3 font-bold text-center mb-4;
         background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -273,7 +258,7 @@ const columns = projects.length >= 3 ? "cols-3" : "cols-2";
     }
 
     .feature-line {
-        @apply flex items-center gap-3 text-slate-300;
+        @apply flex items-center gap-3 text-callout text-ink-body;
     }
 
     .feature-bullet {
@@ -285,14 +270,10 @@ const columns = projects.length >= 3 ? "cols-3" : "cols-2";
     }
 
     .back-button {
-        @apply flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm
-            transition-all duration-300 border
-            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400;
+        @apply flex items-center gap-2 px-4 min-h-11 rounded-control font-medium text-callout
+            transition-all duration-300 border;
     }
 
-    .back-button:hover {
-        transform: translateY(-2px);
-    }
 
     .back-button.github {
         background: rgba(16, 185, 129, 0.1);

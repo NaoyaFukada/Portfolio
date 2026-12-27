@@ -11,7 +11,7 @@ const sortedExperiences = experiences.sort((a, b) => {
 });
 ---
 
-<section id="work" class="work">
+<section id="work" class="section work">
     <SectionHeader
         mainText="Work"
         highlightText="Experience"
@@ -32,11 +32,11 @@ const sortedExperiences = experiences.sort((a, b) => {
                 {exp.compact ? (
                 <p class="compact-line">
                     <span class="compact-title">{exp.position}</span>
-                    <span>{exp.company} · {exp.location}</span>
+                    <span class="max-md:basis-full">{exp.company} · {exp.location}</span>
                     <span class="compact-period">{exp.period}</span>
                 </p>
                 ) : (
-                <div class="content">
+                <div class="content surface-card">
                     <div class="header">
                         <div class="header-top">
                             <h3 class="position-title">{exp.position}</h3>
@@ -71,7 +71,7 @@ const sortedExperiences = experiences.sort((a, b) => {
 
                     <div class="skill-list">
                         {exp.skills.map((skill) => (
-                            <span class="skill-item">{skill}</span>
+                            <span class="chip">{skill}</span>
                         ))}
                     </div>
                 </div>
@@ -84,18 +84,15 @@ const sortedExperiences = experiences.sort((a, b) => {
 </section>
 
 <style>
-    @reference "tailwindcss";
+    @reference "../../styles/tokens.css";
 
-    .work {
-        @apply max-w-7xl mx-auto px-6 my-20 md:my-40 scroll-mt-20 z-1
-    }
 
     .experiences {
         @apply max-w-4xl mx-auto;
     }
 
     .experience {
-        @apply grid grid-cols-[auto_1fr] gap-6 md:gap-8 mb-12 last:mb-0;
+        @apply grid grid-cols-[auto_1fr] gap-4 md:gap-8 mb-8 last:mb-0;
     }
 
     /* An earlier role that doesn't prove the target: one line, smaller dot. */
@@ -104,7 +101,7 @@ const sortedExperiences = experiences.sort((a, b) => {
     }
 
     .experience.compact .timeline-marker {
-        @apply pt-1.5;
+        @apply pt-2;
     }
 
     .experience.compact .timeline-dot {
@@ -118,11 +115,11 @@ const sortedExperiences = experiences.sort((a, b) => {
     }
 
     .compact-line {
-        @apply flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-slate-400;
+        @apply flex flex-wrap items-baseline gap-x-3 gap-y-1 text-callout text-ink-body;
     }
 
     .compact-title {
-        @apply text-base font-semibold text-slate-200;
+        @apply text-callout font-semibold text-ink;
     }
 
     .compact-period {
@@ -166,10 +163,7 @@ const sortedExperiences = experiences.sort((a, b) => {
     }
 
     .content {
-        @apply rounded-xl p-6 transition-all duration-300;
-        background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-        border: 1px solid #334155;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        @apply p-6;
     }
 
     @media (hover: hover) {
@@ -178,12 +172,11 @@ const sortedExperiences = experiences.sort((a, b) => {
         box-shadow: 
             0 10px 30px -5px rgba(0, 0, 0, 0.3),
             0 0 20px rgba(168, 85, 247, 0.2);
-        transform: translateX(8px);
     }
     }
 
     .header {
-        @apply mb-4 pb-4 border-b border-slate-700;
+        @apply mb-4 pb-4 border-b border-outline;
     }
 
     .header-top {
@@ -191,17 +184,17 @@ const sortedExperiences = experiences.sort((a, b) => {
     }
 
     .position-title {
-        @apply text-xl md:text-2xl font-bold text-white;
+        @apply text-title-3 font-bold text-ink;
     }
 
     .period-badge {
-        @apply text-xs md:text-sm text-purple-300 px-3 py-1 rounded-full whitespace-nowrap;
+        @apply text-caption text-purple-300 px-3 py-1 rounded-full whitespace-nowrap;
         background: rgba(168, 85, 247, 0.1);
         border: 1px solid rgba(168, 85, 247, 0.3);
     }
 
     .company-info {
-        @apply flex flex-wrap gap-4 text-sm text-slate-400;
+        @apply flex flex-wrap gap-x-4 gap-y-2 text-callout text-ink-muted;
     }
 
     .company-name, .location {
@@ -213,19 +206,19 @@ const sortedExperiences = experiences.sort((a, b) => {
     }
 
     .work-description {
-        @apply text-slate-300 text-sm md:text-base leading-relaxed mb-4;
+        @apply text-ink-body text-callout mb-4;
     }
 
     .achievements-title {
-        @apply text-sm font-semibold text-purple-300 mb-2;
+        @apply text-callout font-semibold text-purple-300 mb-2;
     }
 
     .achievements-list {
-        @apply space-y-2 ml-2;
+        @apply space-y-2;
     }
 
     .achievement-item {
-        @apply flex items-start gap-2 text-sm text-slate-300;
+        @apply flex items-start gap-2 text-callout text-ink-body;
         list-style: none;
     }
 
@@ -234,16 +227,10 @@ const sortedExperiences = experiences.sort((a, b) => {
     }
 
     .skill-list {
-        @apply flex flex-wrap gap-2 pt-4 border-t border-slate-700;
+        @apply flex flex-wrap gap-2 pt-4 border-t border-outline;
     }
 
-    .skill-item {
-        @apply text-xs text-cyan-300 font-mono px-2 py-1 rounded;
-        background: rgba(6, 182, 212, 0.1);
-        border: 1px solid rgba(6, 182, 212, 0.2);
-    }
-
-    @media (max-width: 768px) {
+    @media (width < 48rem) {
         .timeline-marker {
             width: 30px;
         }

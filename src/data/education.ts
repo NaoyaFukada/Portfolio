@@ -27,7 +27,7 @@ export const education: Education[] = [
     institution: "Griffith College",
     degree: "Diploma of Information Technology",
     period: "Oct 2022 - June 2023",
-    gpa: "6.75/7.0",
+    gpa: "6.75 / 7.0",
     achievements: [
       "DUX Award (Achieved the highest GPA in the course)",
       "Academic Excellence",

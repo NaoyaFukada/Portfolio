@@ -1,12 +1,14 @@
 <nav class="flex flex-wrap justify-center">
   <!-- Desktop Version -->
-  <div id="desktop-nav" class="fixed hidden md:flex md:flex-wrap md:justify-center md:gap-8 md:py-8 z-50 transition-transform duration-300">
+  <div id="desktop-nav" class="fixed hidden md:block md:py-4 z-50 transition-transform duration-300 focus-within:translate-y-0">
+    <div class="nav-bar">
     <a href="#home" class="desktop-link home">Home</a>
     <a href="#projects" class="desktop-link projects">Projects</a>
     <a href="#work" class="desktop-link work">Work</a>
     <a href="#about" class="desktop-link about">About</a>
     <a href="#education" class="desktop-link education">Education</a>
     <a href="#contact" class="desktop-link contact">Contact</a>
+    </div>
   </div>
 
   <!-- Mobile Navigation -->
@@ -14,7 +16,7 @@
     <!-- Hamburger Button -->
     <button
       id="menu-toggle"
-      class="fixed top-6 right-6 z-50 p-2 text-white"
+      class="fixed top-4 right-6 z-50 w-11 h-11 flex flex-col items-center justify-center rounded-full bg-surface/80 text-ink"
       aria-label="Toggle Menu"
       aria-expanded="false"
       data-testid="menuToggle"
@@ -27,9 +29,9 @@
     <!-- Mobile Menu Overlay -->
     <div
       id="mobile-menu"
-      class="fixed inset-0 bg-slate-900/95 -translate-y-full transition-transform duration-300 ease-in-out z-40"
+      class="fixed inset-0 bg-slate-900/95 invisible -translate-y-full transition-[translate,visibility] duration-300 ease-in-out z-40"
     >
-      <div class="flex flex-col items-center justify-center h-full gap-8">
+      <div class="flex flex-col items-center justify-center h-full gap-4">
         <a href="#home" class="mobile-link">Home</a>
         <a href="#projects" class="mobile-link">Projects</a>
         <a href="#work" class="mobile-link">Work</a>
@@ -38,61 +40,35 @@
         <a href="#contact" class="mobile-link">Contact</a>
       </div>
     </div>
+  </div>
 </nav>
 
 <style>
-@reference "tailwindcss";
+@reference "../styles/tokens.css";
 
-  /* Base styles for all menu links for desktop */
+  /* A surface behind the links, so they stay readable over any content. */
+  .nav-bar {
+    @apply flex rounded-full border border-outline bg-surface/80 px-2 backdrop-blur-md;
+  }
+
   .desktop-link {
-    @apply relative text-lg text-white tracking-wider
-          after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2
-          after:h-[2px] after:w-0 after:rounded-full
-          after:transition-all after:duration-600 after:ease-in-out
-          hover:after:w-full
-          transition-all duration-600
-          hover:scale-125 hover:-translate-y-1
-          focus-visible:outline-none 
-          focus-visible:ring-2 focus-visible:ring-offset-2 
-          focus-visible:ring-offset-sky-950
-          focus-visible:scale-110 focus-visible:-translate-y-0.5;
+    @apply relative inline-flex items-center h-11 px-4 text-callout font-medium text-ink rounded-full
+          transition-colors duration-300
+          after:absolute after:bottom-2 after:inset-x-4 after:h-0.5 after:rounded-full
+          after:opacity-0 after:transition-opacity after:duration-300 hover:after:opacity-100;
+    outline-offset: -2px;
   }
 
-  /* Individual color configurations for desktop */
-  .desktop-link.home {
-    @apply after:bg-sky-400 hover:text-sky-300 hover:-rotate-[3deg]
-          focus-visible:ring-sky-400/60
-          focus-visible:shadow-[0_0_15px_rgba(56,189,248,0.3)];
-  }
-  .desktop-link.about {
-    @apply after:bg-rose-400 hover:text-rose-300 hover:-rotate-[-3deg]
-          focus-visible:ring-rose-400/60
-          focus-visible:shadow-[0_0_15px_rgba(244,63,94,0.3)];
-  }
-  .desktop-link.projects {
-    @apply after:bg-emerald-400 hover:text-emerald-300 hover:-rotate-[6deg]
-          focus-visible:ring-emerald-400/60
-          focus-visible:shadow-[0_0_15px_rgba(52,211,153,0.3)];
-  }
-  .desktop-link.work {
-    @apply after:bg-purple-400 hover:text-purple-300 hover:-rotate-[-6deg]
-          focus-visible:ring-purple-400/60
-          focus-visible:shadow-[0_0_15px_rgba(192,132,252,0.3)];
-  }
-  .desktop-link.education {
-    @apply after:bg-amber-400 hover:text-amber-300 hover:-rotate-[6deg]
-          focus-visible:ring-amber-400/60
-          focus-visible:shadow-[0_0_15px_rgba(251,191,36,0.3)];
-  }
-  .desktop-link.contact {
-    @apply after:bg-indigo-400 hover:text-indigo-300 hover:-rotate-[-2deg]
-          focus-visible:ring-indigo-400/60
-          focus-visible:shadow-[0_0_15px_rgba(129,140,248,0.3)];
-  }
+  .desktop-link.home { @apply after:bg-sky-400 hover:text-sky-300; }
+  .desktop-link.projects { @apply after:bg-emerald-400 hover:text-emerald-300; }
+  .desktop-link.work { @apply after:bg-purple-400 hover:text-purple-300; }
+  .desktop-link.about { @apply after:bg-rose-400 hover:text-rose-300; }
+  .desktop-link.education { @apply after:bg-amber-400 hover:text-amber-300; }
+  .desktop-link.contact { @apply after:bg-indigo-400 hover:text-indigo-300; }
 
   /* Base styles for all menu links for mobile */
   .mobile-link {
-      @apply text-white text-xl tracking-wider py-3
+      @apply text-ink text-title-3 px-6 py-3
             relative select-none
             transition-[transform,background-color] duration-75
             active:scale-[0.97] active:bg-white/20

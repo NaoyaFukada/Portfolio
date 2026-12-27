@@ -19,32 +19,30 @@ const {filters, sectionColor, gradientStart, gradientEnd, boxShadow} = Astro.pro
 <div class="filter-tabs" style={`--sectionColor: ${sectionColor}; --gradientStart: ${gradientStart}; --gradientEnd: ${gradientEnd}; --boxShadow: ${boxShadow}`}>
     {filters.map((filter, index) => (
         <button class={`filter-tab ${index === 0 ? 'active' : ''}`} data-filter={filter.value}>
-            <span class="text-lg">{filter.icon}</span>
+            <span class="text-body">{filter.icon}</span>
             {filter.label}
         </button>
     ))}
 </div>
 
 <style>
-    @reference "tailwindcss";
+    @reference "../../styles/tokens.css";
 
     .filter-tabs {
-        @apply flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 sm:mb-12 px-2;
+        @apply flex flex-wrap justify-center gap-2 mb-8 md:mb-12;
     }
     
     .filter-tab {
-        @apply px-3 sm:px-4 py-2 rounded-lg border transition-all duration-300
-            flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium
-            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400;
-        background: rgba(15, 23, 42, 0.6);
-        border-color: rgba(71, 85, 105, 0.5);
-        color: #94a3b8;
+        @apply px-4 min-h-11 rounded-control border transition-all duration-300
+            flex items-center gap-2 text-callout font-medium;
+        background: var(--color-surface);
+        border-color: var(--color-outline);
+        color: var(--color-ink-body);
     }
 
     .filter-tab:hover {
-        border-color: #64748b;
-        color: #e2e8f0;
-        transform: translateY(-2px);
+        border-color: var(--color-outline-strong);
+        color: var(--color-ink);
     }
 
     .filter-tab.active {

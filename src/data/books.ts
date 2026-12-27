@@ -15,14 +15,4 @@ export const favoriteBooks: Book[] = [
     author: "Martin Kleppmann",
     category: "System Design",
   },
-  {
-    title: "Rich Dad Poor Dad",
-    author: "Robert Kiyosaki",
-    category: "Personal Finance",
-  },
-  {
-    title: "The Millionaire Next Door",
-    author: "Thomas J. Stanley",
-    category: "Personal Finance",
-  },
 ];
